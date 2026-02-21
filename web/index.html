@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PathFinder | Algorithm Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard">
+        
+        <aside class="glass-panel side-panel left-panel">
+            <h3>Quick Start</h3>
+            <p>Welcome to the PathFinder dashboard. Build custom mazes and watch algorithms solve them in real-time.</p>
+            
+            <div class="info-box">
+                <h4>1. Move Nodes</h4>
+                <p>Click and drag the <strong>Green (Start)</strong> or <strong>Red (Target)</strong> nodes to reposition them.</p>
+            </div>
+            <div class="info-box">
+                <h4>2. Draw Obstacles</h4>
+                <p>Click and drag on empty squares to build walls. Click and drag on existing walls to erase them.</p>
+            </div>
+            <div class="info-box">
+                <h4>3. Run a Search</h4>
+                <p>Select an algorithm from the top menu to watch its exploration pattern.</p>
+            </div>
+
+            <div class="tips-box">
+                <strong>Pro Tip:</strong> Draw a U-shape wall around the Green node to see the true power of A* Search!
+            </div>
+        </aside>
+
+        <main class="center-panel">
+            <header>
+                <h1>Path<span>Finder</span></h1>
+                <p>Algorithm Analysis Dashboard</p>
+            </header>
+            
+            <div class="glass-panel controls">
+                <button class="algo-btn" onclick="startAlgorithm('BFS')">Breadth-First</button>
+                <button class="algo-btn" onclick="startAlgorithm('DFS')">Depth-First</button>
+                <button class="algo-btn" onclick="startAlgorithm('Dijkstra')">Dijkstra</button>
+                <button class="algo-btn" onclick="startAlgorithm('AStar')">A* Search</button>
+                <div class="divider"></div>
+                <button class="action-btn clear-path" onclick="clearPaths()">Clear Path</button>
+                <button class="action-btn clear-board" onclick="createGrid()">Reset Board</button>
+            </div>
+
+            <div class="status-container">
+                <h2 id="status-text">Ready. Draw walls or move nodes!</h2>
+            </div>
+
+            <div class="legend">
+                <div class="legend-item"><div class="box start-box"></div> Start</div>
+                <div class="legend-item"><div class="box target-box"></div> Target</div>
+                <div class="legend-item"><div class="box wall-box"></div> Wall</div>
+                <div class="legend-item"><div class="box visited-box"></div> Searched</div>
+                <div class="legend-item"><div class="box path-box"></div> Optimal Path</div>
+            </div>
+
+            <div class="glass-panel grid-wrapper">
+                <div id="grid"></div>
+            </div>
+        </main>
+
+        <aside class="glass-panel side-panel right-panel">
+            <h3>Algorithm Specs</h3>
+            <p>How do the search methods compare?</p>
+            
+            <div class="algo-card">
+                <h4>Breadth-First <span class="badge optimal">Optimal</span></h4>
+                <p>Explores equally in all directions like a ripple in water. Guarantees the shortest path on an unweighted grid, but expands many unnecessary nodes.</p>
+            </div>
+            
+            <div class="algo-card">
+                <h4>Depth-First <span class="badge bad">Unoptimal</span></h4>
+                <p>Plunges aggressively down a single path until it hits a wall, then backtracks. It is fast, but rarely ever finds the shortest route.</p>
+            </div>
+            
+            <div class="algo-card">
+                <h4>Dijkstra's <span class="badge optimal">Optimal</span></h4>
+                <p>Uses a priority queue to guarantee the lowest cost path. On an unweighted grid like this, it behaves exactly like Breadth-First Search.</p>
+            </div>
+            
+            <div class="algo-card">
+                <h4>A* Search <span class="badge best">Fastest</span></h4>
+                <p>Uses a "Manhattan Distance" heuristic to actively guess where the target is. It ignores bad directions, making it the smartest algorithm.</p>
+            </div>
+        </aside>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+# Ignore C++ Build files and executables
+build/
+*.exe
+*.o
+*.obj
+
+# Ignore Python caches
+__pycache__/
+*.pyc
+
+# Ignore Runtime text files (but keep the folder)
+results/*
+!results/.keep
+
+# Ignore OS junk
+.DS_Store
